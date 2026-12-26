@@ -1,0 +1,15 @@
+model,audio,model_bytes,audio_bytes
+assets/miniProject/solar_system.glb,sounds/miniProject/Solar.m4a,23230852,221107
+assets/miniProject/andromeda.glb,sounds/miniProject/Andromeda.m4a,8900752,163991
+assets/miniProject/galaxy.glb,sounds/miniProject/Galaxy.m4a,13996804,179487
+assets/miniProject/various_planets.glb,sounds/miniProject/Planet.m4a,34890992,174552
+assets/miniProject/the_planetary_system_of__hd_3167.glb,sounds/miniProject/Planetry_system.m4a,8377648,166624
+assets/miniProject/sun.glb,sounds/miniProject/Sun.m4a,2116612,92492
+assets/miniProject/moon.glb,sounds/miniProject/Moon.m4a,1010500,105334
+assets/miniProject/earth.glb,sounds/miniProject/Earth.m4a,20251212,111019
+assets/miniProject/jupiter.glb,sounds/miniProject/Jupiter.m4a,9104760,103106
+assets/miniProject/mercury.glb,sounds/miniProject/Mercury.m4a,2183928,104974
+assets/miniProject/neptune.glb,sounds/miniProject/Neptun.m4a,2814804,124644
+assets/miniProject/plenet_mars.glb,sounds/miniProject/Mars.m4a,6138876,123896
+assets/miniProject/planet_uranus.glb,sounds/miniProject/Urans.m4a,689212,162081
+assets/miniProject/saturn_planet.glb,sounds/miniProject/Saturn.m4a,745960,102334
