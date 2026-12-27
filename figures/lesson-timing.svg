@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 422" role="img" aria-labelledby="title desc">
+<title id="title">The last frame misses a playback error</title>
+<desc id="desc">Earth is selected before Jupiter. Earth finishes loading after the second selection. Both versions end on Jupiter, but only the earlier selector starts the Earth narration.</desc>
+<rect width="1080" height="422" fill="#0c1930" rx="18"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#f6f8ff">
+<text x="44" y="58" font-size="30" font-weight="bold" letter-spacing="-.6">Two selections. The same final frame.</text>
+<text x="44" y="94" font-size="20" fill="#bbcce2">AR School   /   One simulated loading sequence</text>
+<g font-size="19" text-anchor="middle">
+<text x="326" y="155">Select Earth</text><text x="521" y="155">Select Jupiter</text>
+<text x="717" y="155">Earth loads</text><text x="931" y="155">Jupiter loads</text>
+</g>
+<g stroke="#344764" stroke-width="1.5" stroke-dasharray="5 6">
+<path d="M326 189V369M521 189V369M717 189V369M931 189V369"/>
+</g>
+<path d="M257 183H1022l-8-6m8 6-8 6" fill="none" stroke="#7190b6" stroke-width="2"/>
+<g fill="#8ed5ff">
+<circle cx="326" cy="183" r="7"/><circle cx="521" cy="183" r="7"/>
+<circle cx="717" cy="183" r="7"/><circle cx="931" cy="183" r="7"/>
+</g>
+<g font-size="21" font-weight="600">
+<text x="44" y="258">Earlier selector</text>
+<text x="44" y="346">Revised selector</text>
+</g>
+<g stroke="#536a8b" stroke-width="2"><path d="M257 251H1022M257 339H1022"/></g>
+<rect x="616" y="225" width="202" height="52" rx="9" fill="#ffd19c"/>
+<rect x="616" y="313" width="202" height="52" rx="9" fill="#1c304b" stroke="#536a8b"/>
+<g fill="#8ae5d0"><rect x="836" y="225" width="190" height="52" rx="9"/><rect x="836" y="313" width="190" height="52" rx="9"/></g>
+<g fill="#0c1930" font-size="19" font-weight="600" text-anchor="middle">
+<text x="717" y="258">Play Earth audio</text><text x="717" y="346" fill="#dbe9ff">Ignore stale load</text>
+<text x="931" y="258">Play Jupiter audio</text><text x="931" y="346">Play Jupiter audio</text>
+</g></g></svg>

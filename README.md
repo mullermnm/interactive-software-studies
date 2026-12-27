@@ -2,27 +2,27 @@
 
 **Mulugeta Gebrekirstos Berhe** · Five technical reports · December 2026
 
-[Read the collection](TechnicalReports.pdf) · [Archived version 1.0](https://doi.org/10.5281/zenodo.25666293) · [Reproduce the checks](#reproduce-the-checks)
+[Read the PDF](TechnicalReports.pdf) · [Zenodo record](https://doi.org/10.5281/zenodo.25666293) · [Reproduce the checks](#reproduce-the-checks)
 
-A student taps Earth, then Jupiter. The screen ends on Jupiter, but Earth’s narration starts after the second tap. A screenshot of the final frame misses the error.
+A student taps Earth, then Jupiter. The lesson ends on Jupiter, even though the player briefly requested Earth’s narration. A screenshot of the final frame would pass. Recording playback requests reveals the error.
 
-These studies ask which events a test needs to record when timing, viewpoint, audience or background changes. Each report links a specific question to executable checks and the rows behind the result.
+![Earth finishes loading after the student has switched to Jupiter. Only the earlier selector requests Earth audio. Both finish on Jupiter.](figures/lesson-timing.svg)
 
-## Studies and evidence
+## Five studies
 
-| Study | What the check reveals | Data |
+Each report identifies a condition that can change a result and provides the underlying rows. The AR School and Flutter Lens checks run code from pinned revisions. The other three use self-contained models.
+
+| Report | Finding | Evidence |
 | --- | --- | --- |
-| [AR School](ARSchool.md) | In 728 scripted switches per revision, the earlier selector requested obsolete narration 546 times. The revised selector did so zero times. | [Switches](astronomy.csv) · [Assets](assets.csv) |
-| [Spoken exams](SpokenExams.md) | Acting on interim speech results ended on the wrong question in 72 of 144 sequences. Waiting for final results eliminated those errors in this model. | [Events](speech.csv) |
-| [Forearm anatomy](ForearmViews.md) | In one practice schedule every test view was 15° from a familiar view. The alternative spanned 15° to 90°. | [View schedules](views.csv) |
-| [Virtual rooms](VirtualRooms.md) | A delayed summary could reach a new guest after approval. Checking the audience before delivery prevented those cases in the simulation. | [Delivery decisions](room.csv) |
-| [Flutter Lens](FlutterLens.md) | At threshold zero, white and black backgrounds produced almost identical totals but different decisions for 513 of 1,280 pixel pairs. | [Pixel comparisons](lens.csv) |
-
-The astronomy and Flutter Lens checks execute code from pinned repositories. The other three studies use self-contained models. The results characterize synthetic cases. No students, patients or private records were involved.
+| [AR School](ARSchool.md) | In 728 simulated switches per revision, the two selectors requested obsolete audio 546 and 0 times, respectively. | [Events](astronomy.csv) · [Assets](assets.csv) |
+| [Spoken exams](SpokenExams.md) | Waiting for final speech results reduced incorrect endpoints from 72 to 0 across 144 scripted sequences. | [Navigation](speech.csv) |
+| [Forearm anatomy](ForearmViews.md) | Every test angle in one schedule was 15° from a practice view. The second schedule covered 15° to 90°. | [Angles](views.csv) |
+| [Virtual rooms](VirtualRooms.md) | Rechecking the audience before delivery prevented a newly added guest from receiving an earlier summary in the simulation. | [Decisions](room.csv) |
+| [Flutter Lens](FlutterLens.md) | At threshold zero, the two backgrounds differed by one in total changes but disagreed on 513 of 1,280 pixel pairs. | [Pixels](lens.csv) |
 
 ## Reproduce the checks
 
-Use Git and Node.js 24.14.0. Run the commands from this directory in a fresh copy. The scripts rewrite the CSV files beside them. No npm packages, user sessions, private repositories, mobile devices or clinical records are required.
+To verify the supplied tables, run `node verify.mjs` from the repository root. To rebuild the data, use a fresh checkout with Git and Node.js 24.14.0. The following commands rewrite the CSV files in that checkout.
 
 ```sh
 git clone https://github.com/mullermnm/AR-school.git
@@ -33,7 +33,7 @@ node benchmarks.mjs flutter-lens
 node verify.mjs
 ```
 
-The astronomy harness executes the lesson handler from two pinned revisions, c322017 and 335943c. Inspect the source before execution. The model and audio paths in assets.csv are inventory entries. The harness simulates downloads and records player calls. The Flutter Lens experiment runs its published PNG comparator. The other three models are self-contained. Every count describes an enumerated test set. None measures how often a person experiences the issue.
+[astronomy.cjs](astronomy.cjs) compares revisions `c322017` and `335943c` by simulating model downloads and recording player calls. [benchmarks.mjs](benchmarks.mjs) runs the other four studies. [verify.mjs](verify.mjs) checks the tables against the generated rows.
 
 ## Provenance and limits
 
