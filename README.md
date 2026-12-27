@@ -1,16 +1,24 @@
 # Testing interactive software under changing conditions
 
-**Mulugeta Gebrekirstos Berhe** · December 2026 · [Read the five working papers](TechnicalReports.pdf)
+**Mulugeta Gebrekirstos Berhe** · Five technical reports · December 2026
 
-An app can end on the correct screen after doing the wrong thing along the way. A lesson can request the wrong audio. A voice command can move a student to another question and back. These five technical notes examine what to measure when the input, timing or surrounding context changes.
+[Read the collection](TechnicalReports.pdf) · [Archived version 1.0](https://doi.org/10.5281/zenodo.25666293) · [Reproduce the checks](#reproduce-the-checks)
 
-| Report | What to check | Evidence |
+A student taps Earth, then Jupiter. The screen ends on Jupiter, but Earth’s narration starts after the second tap. A screenshot of the final frame misses the error.
+
+These studies ask which events a test needs to record when timing, viewpoint, audience or background changes. Each report links a specific question to executable checks and the rows behind the result.
+
+## Studies and evidence
+
+| Study | What the check reveals | Data |
 | --- | --- | --- |
-| [AR School](ARSchool.md) | Did the first narration start after the second selection? | [Playback and model traces](astronomy.csv) |
-| [Spoken exams](SpokenExams.md) | Did a provisional command cause an extra move? | [Synthetic navigation events](speech.csv) |
-| [Forearm anatomy](ForearmViews.md) | How far is each test viewpoint from practice? | [Camera schedules](views.csv) |
-| [Virtual rooms](VirtualRooms.md) | Who could receive a delayed summary? | [Audience transitions](room.csv) |
-| [Flutter Lens](FlutterLens.md) | Can a white backdrop hide a visible change? | [Pixel decisions](lens.csv) |
+| [AR School](ARSchool.md) | In 728 scripted switches per revision, the earlier selector requested obsolete narration 546 times. The revised selector did so zero times. | [Switches](astronomy.csv) · [Assets](assets.csv) |
+| [Spoken exams](SpokenExams.md) | Acting on interim speech results ended on the wrong question in 72 of 144 sequences. Waiting for final results eliminated those errors in this model. | [Events](speech.csv) |
+| [Forearm anatomy](ForearmViews.md) | In one practice schedule every test view was 15° from a familiar view. The alternative spanned 15° to 90°. | [View schedules](views.csv) |
+| [Virtual rooms](VirtualRooms.md) | A delayed summary could reach a new guest after approval. Checking the audience before delivery prevented those cases in the simulation. | [Delivery decisions](room.csv) |
+| [Flutter Lens](FlutterLens.md) | At threshold zero, white and black backgrounds produced almost identical totals but different decisions for 513 of 1,280 pixel pairs. | [Pixel comparisons](lens.csv) |
+
+The astronomy and Flutter Lens checks execute code from pinned repositories. The other three studies use self-contained models. The results characterize synthetic cases. No students, patients or private records were involved.
 
 ## Reproduce the checks
 
@@ -35,6 +43,6 @@ OpenAI Codex assisted with study design, source review, script generation, synth
 
 ## Citation and reuse
 
-Berhe, Mulugeta Gebrekirstos (2026). *Testing interactive software under changing conditions*. Technical report collection, version 1.0. [Repository](https://github.com/mullermnm/interactive-software-studies).
+Berhe, Mulugeta Gebrekirstos (2026). *Testing interactive software under changing conditions*. Technical report collection, version 1.0. [DOI 10.5281/zenodo.25666293](https://doi.org/10.5281/zenodo.25666293) · [Original release](https://github.com/mullermnm/interactive-software-studies/releases/tag/v1.0).
 
 The original materials in this collection are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Linked software and cited works retain their own terms.
